@@ -4,6 +4,10 @@
 
 ![界面预览](docs/screenshot.png)
 
+**English** · A desktop window organizer plugin for **DeepSeek Harness** on Windows. It collects standalone AI desktop clients — ChatGPT, Gemini, Doubao, WorkBuddy and others — into a single window with a tab bar on top, so you no longer need to jump between overlapping windows. The plugin enumerates clients at the process level, strips each client's title bar and border so the content fills the area without black edges, and keeps window size and position in sync with the host window. Written in Python using only `ctypes`; no `SetParent`, no `WS_CHILD` — every client stays a real top-level window, which is why clicking and typing keep working correctly.
+
+*Known limitation: Doubao (豆包) locks its own window size, so it will not fill the content area.*
+
 ---
 
 ## 项目背景
@@ -87,6 +91,50 @@
 
 ---
 
+## 交给 AI 助手安装
+
+本插件同样可以由 AI 助手（DeepSeek Harness、Claude Code、Cursor 等具备文件读写与命令执行能力的智能体）完成部署。将下面这段指令原样发送给助手即可：
+
+```text
+请帮我在本机安装 dsh-window-fusion 插件（GitHub: https://github.com/zwh0714/dsh-window-fusion）。
+
+要求：
+1. 克隆仓库到本地任意目录；
+2. 将 plugin-dsh-window-fusion 目录部署到 DSH 的插件目录，
+   并在 DSH 配置的 dsh.profile.bundles 中加入 dsh-window-fusion；
+3. 确认本机已安装 Python 3.11+，且 pythonw.exe 可用；
+4. 安装完成后重启 DeepSeek Harness，并检查伴生进程是否正常拉起；
+5. 若启动失败，请读取 %LOCALAPPDATA%\AIWindowFusion\plugin.log 定位原因并修复。
+
+环境说明：Windows 10/11，DeepSeek Harness 桌面版。
+请先说明你计划执行的每一步，等我确认后再动手。
+```
+
+### 让助手排查问题
+
+若插件行为异常，可把以下信息一并提供给助手，便于快速定位：
+
+```text
+插件运行异常，请帮忙排查。
+
+现象：（在这里描述，例如"点 + 加不进豆包"）
+日志：%LOCALAPPDATA%\AIWindowFusion\plugin.log
+状态：%LOCALAPPDATA%\AIWindowFusion\dsh_host.json
+
+请先读取日志确认是否有异常，再检查伴生进程是否在运行，最后给出修复方案。
+```
+
+### 给助手的技术要点
+
+如果助手需要修改代码，以下约定可以减少试错：
+
+- 客户端一律保持顶层窗口，**不要**改用 `SetParent` + `WS_CHILD`，否则会出现「看得见、点不到」；
+- 跨进程窗口定位优先使用异步（`SWP_ASYNCWINDOWPOS`），避免阻塞主窗口的拖动循环；
+- 静止状态不应产生任何窗口操作，否则会出现频闪；
+- 新增客户端支持时，在 `dsh_host.py` 的 `_AI_HINTS` 中追加进程名关键字即可。
+
+---
+
 ## 工作原理
 
 ### 采用「切换器」而非「窗口融合」
@@ -140,4 +188,6 @@ dsh-window-fusion/
 
 ## 许可
 
-本项目仅供个人学习与自用。
+本项目基于 [MIT License](LICENSE) 开源，可自由使用、修改与分发，包括商业用途。
+
+如果这个插件对你有帮助，欢迎点一个 Star，也欢迎提交 Issue 反馈问题或补充更多客户端的适配。
