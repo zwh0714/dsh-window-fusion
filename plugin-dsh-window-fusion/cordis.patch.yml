@@ -1,0 +1,18 @@
+# dsh-window-fusion bundle patch.
+#
+# 把「窗口融合」挂进 DSH 档案。插件本身不碰任何窗口：
+# 它在宿主进程里拉起一个 Python 伴生进程（runtime/dsh_host.py），
+# 由那个进程用 User32 完成真正的窗口接管。插件卸载 / DSH 退出时会一起收掉伴生进程。
+#
+# 安装：
+#   dsh plugin --profile desktop add dsh-window-fusion
+#
+# 可选项（都有默认值，一般不用填）：
+#   python:    伴生进程解释器，默认 pythonw.exe；可填 python.exe 或 py -3w 的前缀
+#   sidecar:    伴生脚本绝对路径；默认优先用插件自带 runtime/dsh_host.py
+#   autostart:  是否随 DSH 自动拉起伴生进程，默认 true
+- insert:
+    - id: window-fusion
+      name: dsh-window-fusion
+      config:
+        autostart: true

@@ -1,0 +1,32 @@
+{
+  "name": "dsh-window-fusion",
+  "version": "0.1.0",
+  "description": "把其它 AI 客户端窗口嵌进 DeepSeek Harness 主窗口：拖到窗口上即融合，只在顶部留一个白色小突起用于切换。宿主侧只做进程托管，真正的窗口接管由自带的 Python 伴生进程完成。",
+  "type": "module",
+  "main": "lib/plugin.js",
+  "exports": {
+    ".": "./lib/plugin.js"
+  },
+  "files": [
+    "lib",
+    "runtime",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0-0"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "window",
+    "fusion"
+  ],
+  "license": "MIT"
+}
